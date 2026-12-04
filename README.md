@@ -310,32 +310,20 @@ erDiagram
 
 ### Issue のテンプレート
 
-```markdown
-## 概要
-何をするか（1〜2行）
+種類のラベルごとに3つ用意している。New issue を押すと選べる。
 
-## やること
-- [ ] 作業1
-- [ ] 作業2
+| テンプレート | 使うとき | 自動で付くラベル | ファイル |
+|---|---|---|---|
+| 機能追加 | 新しい機能を作る・今ある機能を良くする | `002 機能追加` | [feature_request.md](.github/ISSUE_TEMPLATE/feature_request.md) |
+| インフラ・設定 | 環境構築・設定・CI/CD・デプロイなど | `003 インフラ` | [infrastructure.md](.github/ISSUE_TEMPLATE/infrastructure.md) |
+| バグ報告 | 不具合・エラーを直す | `001 バグ` | [bug_report.md](.github/ISSUE_TEMPLATE/bug_report.md) |
 
-## 完了条件
-- どうなったら終わりか
-
-## 参考
-```
+- 見出しは「概要・やること・完了条件・参考」。バグ報告だけ「起こし方・期待する動き・実際の動き」も書く
+- 分類のラベル（101〜104）は Issue ごとに手で付ける
 
 ### PR のテンプレート
 
-```markdown
-## 関連 Issue
-close #番号
-
-## 変更内容
-
-## 確認方法
-
-## スクリーンショット（画面の変更があるとき）
-```
+見出しは「関連 Issue（`close #番号`）・変更内容・確認方法・スクリーンショット」。ファイル：[pull_request_template.md](.github/pull_request_template.md)
 
 ### CI / CD
 
