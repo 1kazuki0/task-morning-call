@@ -1,6 +1,14 @@
 # Omakase Ruby styling for Rails
 inherit_gem: { rubocop-rails-omakase: rubocop.yml }
 
+# RSpec のテストの書き方もチェックする
+plugins:
+  - rubocop-rspec
+
+# gem の更新で増えた新しいルールも、自動でオンにする（警告を出さないため）
+AllCops:
+  NewCops: enable
+
 # Overwrite or add rules to create your own house style
 #
 # # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
