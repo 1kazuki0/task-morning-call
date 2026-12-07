@@ -244,7 +244,7 @@ erDiagram
 | AIのテスト | WebMock（本物のAPIは呼ばない） | CIでお金がかからず、テストが安定する |
 | 環境変数 | `.env.example` をリポジトリに置く | 必要な環境変数の一覧（値は書かない） |
 | サンプルデータ | `db/seeds.rb` | チームとタスクを入れておき、すぐにAIの提案を試せる |
-| AIレビュー | CodeRabbit | |
+| AIレビュー | CodeRabbit | 1人の開発でも PR にレビューが付く。公開リポジトリは無料 |
 | デプロイ | Render | main にマージしたら自動デプロイ（CIが通ったときだけ） |
 | タスク管理 | GitHub Projects | Issue をボードで管理する |
 
@@ -328,7 +328,7 @@ erDiagram
 ### CI / CD
 
 - CI（GitHub Actions）：RuboCop・Brakeman・RSpec を PR ごとに自動で動かす
-- AIレビュー：CodeRabbit（PR に自動でレビューのコメントが付く）
+- AIレビュー：CodeRabbit（設定は [.coderabbit.yaml](.coderabbit.yaml)）。スターが10個未満のリポジトリは自動でレビューされないので、PR を作ったら CodeRabbit のコメントの「Trigger review」にチェックを入れるか、`@coderabbitai review` とコメントしてレビューを頼む
 - CD：main にマージしたら Render に自動デプロイ
 
 ## セットアップ
