@@ -80,6 +80,19 @@ jobs:
         with:
           bundler-cache: true
 
+      # 画面を表示するテストに必要な JS・CSS を作る（app/assets/builds は git に入れていないため）
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: yarn
+
+      - name: Install JavaScript packages
+        run: yarn install --frozen-lockfile
+
+      - name: Build JavaScript and CSS
+        run: yarn build && yarn build:css
+
       - name: Prepare database
         run: bin/rails db:test:prepare
 
