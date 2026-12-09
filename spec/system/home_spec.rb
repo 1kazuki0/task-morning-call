@@ -7,7 +7,7 @@ RSpec.describe "トップページ", type: :system do
   end
 
   it "タイトル名が表示される" do
-    expect(page).to have_content("Task Morning Call")
+    expect(page).to have_content(SITE_NAME)
   end
 
   it "メニューバーのタスク一覧が表示される" do
