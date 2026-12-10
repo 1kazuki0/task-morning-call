@@ -245,7 +245,7 @@ erDiagram
 | 環境変数 | `.env.example` をリポジトリに置く | 必要な環境変数の一覧（値は書かない） |
 | サンプルデータ | `db/seeds.rb` | チームとタスクを入れておき、すぐにAIの提案を試せる |
 | AIレビュー | CodeRabbit | 1人の開発でも PR にレビューが付く。公開リポジトリは無料 |
-| デプロイ | Render | main にマージしたら自動デプロイ（CIが通ったときだけ）。アプリ（Docker）と PostgreSQL を無料プランで動かす。設定は `render.yaml` |
+| デプロイ | Render | main にマージしたら自動デプロイ（CIが通ったときだけ）。アプリ（Docker）と PostgreSQL を無料プランで動かす。main の CI が成功したら、GitHub Actions（`deploy.yml`）が Render の Deploy Hook を呼ぶ |
 | タスク管理 | GitHub Projects | Issue をボードで管理する |
 
 ### 実装のときに気をつけること
