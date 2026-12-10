@@ -87,21 +87,8 @@ test:
 # Read https://guides.rubyonrails.org/configuring.html#configuring-a-database
 # for a full overview on how database connection configuration can be specified.
 #
+# 本番は Render の PostgreSQL を使う。接続先は環境変数 DATABASE_URL で受け取る。
+# 無料プランは入れ物（データベース）が1つだけなので、cache・queue・cable は分けない（Issue #32）
 production:
-  primary: &primary_production
-    <<: *default
-    database: task_morning_call_production
-    username: task_morning_call
-    password: <%= ENV["TASK_MORNING_CALL_DATABASE_PASSWORD"] %>
-  cache:
-    <<: *primary_production
-    database: task_morning_call_production_cache
-    migrations_paths: db/cache_migrate
-  queue:
-    <<: *primary_production
-    database: task_morning_call_production_queue
-    migrations_paths: db/queue_migrate
-  cable:
-    <<: *primary_production
-    database: task_morning_call_production_cable
-    migrations_paths: db/cable_migrate
+  <<: *default
+  url: <%= ENV["DATABASE_URL"] %>
