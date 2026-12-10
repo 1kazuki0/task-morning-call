@@ -23,5 +23,9 @@ jobs:
         env:
           # Render の Deploy Hook URL（知っている人はだれでもデプロイできるので、GitHub Secrets に入れる）
           DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          # CI が成功したコミットの ID。最新のコミットではなく、これをデプロイする
+          # （CI 中に次のマージがあると、まだ CI が終わっていないコミットを出してしまうため）
+          COMMIT_SHA: ${{ github.event.workflow_run.head_sha }}
         # -f：HTTP のエラーなら失敗にする / -sS：エラーのときだけ表示する / -L：転送先の URL も追う
-        run: curl -fsSL -X POST "$DEPLOY_HOOK_URL"
+        # Deploy Hook の URL には ?key=... が付いているので、&ref= でコミットを足す
+        run: curl -fsSL -X POST "${DEPLOY_HOOK_URL}&ref=${COMMIT_SHA}"
