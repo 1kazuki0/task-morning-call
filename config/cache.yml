@@ -11,6 +11,6 @@ development:
 test:
   <<: *default
 
+# 本番は Solid Cache を使っていない（memory_store）。cache の入れ物がないので database は書かない（Issue #32）
 production:
-  database: cache
   <<: *default
