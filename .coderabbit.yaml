@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# CodeRabbit（PR の AI レビュー）の設定
+# 項目の一覧：https://docs.coderabbit.ai/reference/configuration
+
+# レビューを日本語で書く
+language: ja-JP
+
+# 話し口調（250文字まで）
+tone_instructions: "プログラミング初心者に教えるような、丁寧でわかりやすい日本語でレビューしてください。専門用語を使うときは、その意味も日本語で説明してください。"
+
+reviews:
+  # 指摘の細かさ（chill：大事なところ中心、assertive：細かいところまで）
+  profile: chill
+  # PR の本文に変更の要約を書き足さない（本文は PR テンプレートに沿って自分で書くため）
+  high_level_summary: false
+
+  auto_review:
+    # PR を作ったら自動でレビューする
+    enabled: true
+    # 下書き（Draft）の PR はレビューしない
+    drafts: false
+    # デフォルトブランチ（develop）向けの PR に加えて、main 向け（release・hotfix）もレビューする
+    base_branches:
+      - "^main$"
