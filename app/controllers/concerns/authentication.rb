@@ -35,10 +35,10 @@ module Authentication
       Session.find_by(id: cookies.signed[:session_id]) if cookies.signed[:session_id]
     end
 
-    # ログインしていない人を追い返す。ログイン後に元のページへ戻れるよう、開こうとしたURLをsessionにメモしておく
+    # ログインしていない人を追い返す。ログイン後に元のページへ戻れるよう、開こうとしたURLをGET のときだけsessionにメモしておく(リダイレクトで戻れるのは GET だけなので）
     # ログイン画面にリダイレクトする
     def request_authentication
-      session[:return_to_after_authenticating] = request.url
+      session[:return_to_after_authenticating] = request.url if request.get?
       redirect_to new_session_path
     end
 
