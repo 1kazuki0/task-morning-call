@@ -167,6 +167,7 @@
 
 ```mermaid
 erDiagram
+  users ||--o{ sessions : "1人のユーザーは複数のログイン（端末）を持つ"
   users ||--o{ teams : "1人のユーザーは複数のチームを持つ"
   teams ||--o{ tasks : "1つのチームには複数のタスクがある"
   users ||--o{ ai_suggestions : "1人のユーザーは複数のAIの提案を持つ"
@@ -179,8 +180,18 @@ erDiagram
 
 | カラム | 型 | 必須 | 説明 |
 |---|---|---|---|
-| email | string | ○ | メールアドレス（重複なし） |
-| パスワード | string | ○ | 暗号化して保存（Rails 8 の認証機能で作る） |
+| email_address | string | ○ | メールアドレス（重複なし） |
+| password_digest | string | ○ | ハッシュ化して保存（Rails 8 の認証機能で作る） |
+
+### sessions（ログイン）
+
+ログインするたびに1行作り、ログアウトしたら消す。id はブラウザの cookie（署名付き）に入れて、次のリクエストでログインしている人を見分ける（Rails 8 の認証機能で作る）。
+
+| カラム | 型 | 必須 | 説明 |
+|---|---|---|---|
+| user_id | references | ○ | どのユーザーのログインか |
+| ip_address | string | | ログインしたときの IP アドレス |
+| user_agent | string | | ログインしたときのブラウザ・端末の情報 |
 
 ### teams（チーム）
 
