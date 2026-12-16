@@ -10,11 +10,15 @@ RSpec.describe "トップページ", type: :system do
     expect(page).to have_content(SITE_NAME)
   end
 
-  it "メニューバーのタスク一覧が表示される" do
-    expect(page).to have_content("タスク一覧")
+  it "新規登録が表示される" do
+    expect(page).to have_content("新規登録")
   end
 
   it "ログインが表示される" do
     expect(page).to have_content("ログイン")
+  end
+
+  it "メニューバーのタスク一覧が表示されない" do
+    expect(page).to have_no_content("タスク一覧")
   end
 end

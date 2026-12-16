@@ -9,6 +9,13 @@ plugins:
 AllCops:
   NewCops: enable
 
+# context の説明は日本語で書くので、「〜場合」「〜とき」で終わる書き方を許可する
+# （初期設定は英語の when・with・without で始まる書き方だけ）
+RSpec/ContextWording:
+  AllowedPatterns:
+    - 場合$
+    - とき$
+
 # Overwrite or add rules to create your own house style
 #
 # # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
