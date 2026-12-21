@@ -16,5 +16,7 @@ ja:
   sessions:
     rate_limited: "ログイン試行回数が多すぎます。しばらくしてから再度お試しください。"
     invalid: "メールアドレスまたはパスワードが正しくありません。"
+  registrations:
+    rate_limited: "新規登録の送信回数が多すぎます。しばらくしてから再度お試しください。"
   passwords:
     rate_limited: "メールの送信回数が多すぎます。しばらくしてから再度お試しください。"

@@ -1,0 +1,13 @@
+<h1>新規登録</h1>
+<%= form_with model: @user, url: registration_path do |f| %>
+  <%= render "shared/error_messages", object: f.object %>
+  <%= f.label :email_address %>
+  <%= f.email_field :email_address, required: true, autofocus: true, placeholder: "example@example.com" %><br/>
+  <%= f.label :password %>
+  <%= f.password_field :password, required: true, placeholder: "・・・・・・・・" %><br/>
+  <%= f.label :password_confirmation %>
+  <%= f.password_field :password_confirmation, required: true, placeholder:"・・・・・・・・"  %><br/>
+  <%= f.submit "ユーザー登録" %>
+<% end %>
+
+<%= link_to "アカウントをお持ちの方はこちら", new_session_path %>
