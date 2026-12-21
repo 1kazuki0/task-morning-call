@@ -13,3 +13,8 @@ ja:
           attributes:
             email_address:
               taken: はすでに登録されています。ログインしてください。
+  sessions:
+    rate_limited: "ログイン試行回数が多すぎます。しばらくしてから再度お試しください。"
+    invalid: "メールアドレスまたはパスワードが正しくありません。"
+  passwords:
+    rate_limited: "メールの送信回数が多すぎます。しばらくしてから再度お試しください。"
