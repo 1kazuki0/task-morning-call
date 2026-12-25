@@ -23,7 +23,7 @@ class User < ApplicationRecord
   # has_secure_password内に空のパスワードを弾く処理が入っているのでpresence不要
   validates :password, length: { minimum: 10, message: "は10文字以上にしてください" },
                        allow_nil: true
-  validates :password, format: { with: /\A(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!-\/:-@\[-`{-~])/,
+  validates :password, format: { with: /\A(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!-\/:-@\[-`{-~]).*\z/,
                                  message: "は半角の英大文字・英小文字・数字・記号を1文字以上含めてください" },
                        allow_nil: true
   validates :password, format: { with: /\A[a-zA-Z\d!-\/:-@\[-`{-~]+\z/,
