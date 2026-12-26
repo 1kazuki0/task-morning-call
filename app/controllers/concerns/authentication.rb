@@ -2,11 +2,16 @@
 module Authentication
   extend ActiveSupport::Concern
 
+  # ApplicationControllerでinclude Authentication すると、
+  # included do内の設定がApplicationControllerに登録される
+  # （require_authentication自体は、ページへのリクエストのたびに実行される）
   included do
     before_action :require_authentication
     helper_method :authenticated?
   end
 
+  # この中に書いたメソッドは、includeしたクラスの「クラスメソッド」になる。
+  # なので各コントローラーでallow_unauthenticated_accessメソッドを呼べる。
   class_methods do
     def allow_unauthenticated_access(**options)
       skip_before_action :require_authentication, **options
